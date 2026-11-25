@@ -53,7 +53,7 @@ function Apply-Zed {
     $Applied = @()
     foreach ($Entry in $Config.servers.PSObject.Properties) {
         $Name    = $Entry.Name
-        $ZedOpts = $Entry.Value.zed
+        $ZedOpts = if ($Entry.Value.PSObject.Properties["zed"]) { $Entry.Value.zed } else { $null }
         if ($null -eq $ZedOpts) { continue }
         $InitOpts = $ZedOpts.initialization_options
         if ($null -eq $InitOpts) { continue }
