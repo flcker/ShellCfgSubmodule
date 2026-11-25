@@ -11,8 +11,10 @@
 # 由主仓 sh/lsp.ps1 source 后提供全局 lsp 命令。
 # ============================================================
 
-Set-StrictMode -Version Latest
-$ErrorActionPreference = "Stop"
+# NOTE: 不在全局作用域开启 Set-StrictMode / $ErrorActionPreference。
+# 本文件被 dot-source 进交互式 shell，这两个设置会泄漏到全局，
+# 导致 Orca 注入的 omp 包装函数在无参数时因 $args[0] 越界抛 IndexOutOfRangeException。
+# lsp 各函数内部已做空值防护（如 $Rest / $Srv.languageIds），无需全局严格模式。
 
 $script:LSP_DIR = Split-Path -Parent $MyInvocation.MyCommand.Path
 $script:LSP_CONFIG = Join-Path $script:LSP_DIR "lsp_config.json"
